@@ -1,4 +1,4 @@
-# Virtual Art Gallery — Jejak Warna (3D Virtual Museum)
+# Virtual Art Gallery — Jejak Warna (3D Virtual Art Gallery)
 
 Aplikasi galeri seni virtual tiga dimensi (3D) berbasis web menggunakan **Three.js**. Proyek ini dirancang sebagai media pembelajaran dan eksplorasi interaktif untuk mengenal berbagai lukisan terkenal dunia dari berbagai era dalam satu ruang pameran digital.
 
@@ -66,7 +66,7 @@ Lalu buka browser dan kunjungi `http://localhost:8080`.
 
 ## Kontrol Interaksi
 
-### Mode Eksplorasi (Berjalan di Museum)
+### Mode Eksplorasi (Berjalan di Art Gallery)
 | Tombol | Fungsi |
 | :--- | :--- |
 | **`W` / `A` / `S` / `D`** atau **Tombol Panah** | Berjalan (maju, kiri, belakang, kanan) |
