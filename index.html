@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Museum</title>
+
+  <!-- Font (opsional; jika offline otomatis memakai font sistem) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Three.js dari CDN -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.145.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.145.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body data-screen="home">
+
+  <!-- =====================================================
+       MENU UTAMA / SETTINGS / ABOUT
+  ====================================================== -->
+  <div id="menu" class="is-open">
+    <div class="menu-glow" aria-hidden="true"></div>
+
+    <!-- HALAMAN HOME -->
+    <div id="homePage" class="menu-page home">
+
+      <div class="home-copy">
+        <span class="eyebrow"><i></i>Galeri seni virtual 3D</span>
+
+        <h1>Virtual <em>Museum</em></h1>
+
+        <p class="lead">
+          Berjalanlah bebas di antara karya, dekati lukisan,
+          putar dan baca ceritanya, langsung dari browser.
+        </p>
+
+        <div class="main-buttons">
+          <button id="startButton" class="btn btn-primary">
+            <span id="startLabel">Mulai Menjelajah</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+
+          <div class="btn-row">
+            <button id="openSettings" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+              Pengaturan
+            </button>
+            <button id="openAbout" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/></svg>
+              Tentang
+            </button>
+          </div>
+        </div>
+
+        <div class="key-strip">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>Jalan</span>
+          <span><kbd>Shift</kbd>Lari</span>
+          <span><kbd>E</kbd>Inspect</span>
+          <span><kbd>P</kbd>Jeda</span>
+        </div>
+      </div>
+
+      <!-- Dekorasi: dinding galeri melayang -->
+      <div class="home-art" aria-hidden="true">
+        <div class="frame f1" style="--d:14;--r:-3deg"><div class="art a1"></div></div>
+        <div class="frame f2" style="--d:26;--r:2deg"><div class="art a2"></div></div>
+        <div class="frame f3" style="--d:10;--r:-1.5deg"><div class="art a3"></div></div>
+        <div class="frame f4" style="--d:20;--r:3.5deg"><div class="art a4"></div></div>
+        <div class="frame f5" style="--d:32;--r:-2deg"><div class="art a5"></div></div>
+        <div class="spot"></div>
+      </div>
+
+    </div>
+
+
+    <!-- HALAMAN SETTINGS -->
+    <div id="settingsPage" class="menu-page card" hidden>
+
+      <header class="card-head">
+        <span class="eyebrow"><i></i>Preferensi</span>
+        <h2>Pengaturan Kontrol</h2>
+      </header>
+
+      <div class="setting-group">
+        <h3>Kamera</h3>
+
+        <div class="setting-item">
+          <label for="fovInput">Field of View (FOV)
+            <span class="val"><b id="fovValue">72</b>°</span>
+          </label>
+          <input type="range" id="fovInput" min="50" max="100" value="72">
+        </div>
+
+        <div class="setting-item">
+          <label for="sensitivityInput">Sensitivitas Mouse
+            <span class="val"><b id="sensitivityValue">1.0</b>×</span>
+          </label>
+          <input type="range" id="sensitivityInput" min="0.5" max="3" step="0.1" value="1">
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Pergerakan</h3>
+
+        <div class="setting-item">
+          <label for="walkInput">Kecepatan Berjalan
+            <span class="val"><b id="walkValue">2.4</b> m/s</span>
+          </label>
+          <input type="range" id="walkInput" min="1" max="5" step="0.1" value="2.4">
+        </div>
+
+        <div class="setting-item">
+          <label for="runInput">Kecepatan Berlari
+            <span class="val"><b id="runValue">4.4</b> m/s</span>
+          </label>
+          <input type="range" id="runInput" min="2" max="8" step="0.1" value="4.4">
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button id="resetSettings" class="btn btn-ghost">Reset</button>
+        <button id="backFromSettings" class="btn btn-primary">Kembali</button>
+      </div>
+
+    </div>
+
+
+    <!-- HALAMAN ABOUT -->
+    <div id="aboutPage" class="menu-page card card-wide" hidden>
+
+      <header class="card-head">
+        <span class="eyebrow"><i></i>Tentang proyek</span>
+        <h2>About Virtual Museum</h2>
+      </header>
+
+      <div class="about-content">
+
+        <section>
+          <span class="num">01</span>
+          <h3>Tema kami</h3>
+          <p>
+            Virtual Art Gallery “Meregang”: Galeri Seni 3D Interaktif sebagai Media Pembelajaran Seni Rupa
+          </p>
+        </section>
+
+        <section>
+          <span class="num">02</span>
+          <h3>Deskripsi</h3>
+          <p>
+            Virtual Museum Art merupakan aplikasi museum seni virtual berbasis 3D yang dirancang sebagai media edukasi dan pengenalan karya seni bagi pelajar, mahasiswa, serta masyarakat umum yang tertarik dengan seni dan lukisan. Aplikasi ini bertujuan memberikan pengalaman eksplorasi museum secara virtual dan interaktif, sehingga pengguna dapat menjelajahi ruang pameran, melihat berbagai koleksi lukisan terkenal, serta memperoleh informasi mengenai karya seni dan pelukisnya tanpa harus mengunjungi museum secara langsung.          
+          </p>
+        </section>
+
+      </div>
+
+      <div class="card-actions">
+        <button id="backFromAbout" class="btn btn-primary">Kembali</button>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       LAYAR MEMUAT
+  ====================================================== -->
+  <div id="loader" aria-live="polite">
+    <div class="loader-ring"></div>
+    <p>Menyiapkan museum…</p>
+    <div class="loader-bar"><i></i></div>
+  </div>
+
+
+  <!-- =====================================================
+       HUD SAAT MENJELAJAH
+  ====================================================== -->
+  <div id="hud" aria-hidden="true">
+    <div id="crosshair"></div>
+
+    <!-- nama ruangan (posisinya diatur di bawah minimap) -->
+    <div id="roomChip"><span class="dot"></span><span id="roomName">Resepsionis</span></div>
+
+    <!-- info kontrol, pojok kiri bawah -->
+    <div id="controlsBar">
+      <span class="hint"><span class="kgroup"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>Jalan</span>
+      <span class="hint"><kbd>Shift</kbd>Lari</span>
+      <span class="hint"><kbd>E</kbd>Inspect</span>
+      <span class="hint"><kbd>P</kbd>/<kbd>Esc</kbd>Jeda</span>
+      <span class="hint"><kbd>M</kbd>Peta</span>
+      <span class="hint hint-toggle"><kbd>H</kbd>UI </span>
+    </div>
+
+    <!-- info kontrol saat Inspect lukisan -->
+    <div id="inspectBar">
+      <span class="hint"><kbd class="wide">Geser</kbd>Putar</span>
+      <span class="hint"><kbd class="wide">Scroll</kbd>Zoom</span>
+      <span class="hint"><kbd>Esc</kbd>Tutup</span>
+    </div>
+  </div>
+
+
+  <!-- TOMBOL JEDA (pojok kanan atas) -->
+  <button id="pauseButton" hidden aria-label="Jeda (P)">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+    <span>Jeda</span>
+    <kbd>P</kbd>
+  </button>
+
+
+  <!-- =====================================================
+       MENU JEDA
+  ====================================================== -->
+  <div id="pauseOverlay" hidden>
+
+    <div class="pause-card">
+
+      <div class="pause-head">
+        <span class="pause-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+        </span>
+        <div>
+          <h1>Museum Dijeda</h1>
+          <p>Eksplorasi dihentikan sementara</p>
+        </div>
+      </div>
+
+      <div class="pause-actions">
+        <button id="resumeButton" class="btn btn-primary">
+          <span>Lanjutkan</span><kbd>P</kbd>
+        </button>
+        <button id="pauseSettings" class="btn btn-ghost">Pengaturan</button>
+        <button id="pauseAbout" class="btn btn-ghost">Tentang</button>
+        <button id="homeButton" class="btn btn-quiet">Kembali ke Beranda</button>
+      </div>
+
+      <div class="pause-keys">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Berjalan</span></div>
+        <div><kbd>Shift</kbd><span>Berlari</span></div>
+        <div><kbd class="wide">Mouse</kbd><span>Melihat sekitar</span></div>
+        <div><kbd>E</kbd><span>Inspect lukisan</span></div>
+        <div><kbd>M</kbd><span>Tampil / sembunyi peta</span></div>
+        <div><kbd>H</kbd><span>Tampil / sembunyi petunjuk</span></div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- MAIN JS -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
