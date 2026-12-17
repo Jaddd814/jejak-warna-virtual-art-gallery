@@ -36,13 +36,9 @@ Karena proyek ini memuat **Three.js** melalui CDN (`importmap`) dan menggunakan 
    - **Node.js** (untuk menjalankan `npx http-server`), atau
    - **Python 3** (untuk menjalankan `python -m http.server`).
 
-> **Catatan:** Pastikan terhubung ke internet saat membuka proyek pertama kali karena library `three.js` dimuat dari CDN (`cdn.jsdelivr.net`).
-
 ---
 
 ## Cara Menjalankan
-
-> **Penting:** Proyek ini menggunakan modul ES, sehingga **tidak bisa** dijalankan dengan mengklik dua kali file `index.html` secara langsung. Jalankan melalui server lokal dengan salah satu cara berikut:
 
 ### Opsi 1: VS Code Live Server (Disarankan)
 1. Buka folder proyek di **VS Code**.
