@@ -31,7 +31,7 @@ Karena proyek ini memuat **Three.js** melalui CDN (`importmap`) dan menggunakan 
    ```bash
    cd museum-web
    ```
-3. Pastikan kamu memiliki salah satu dari alat berikut untuk menjalankan server lokal:
+3. Pastikan memiliki salah satu dari alat berikut untuk menjalankan server lokal:
    - **Visual Studio Code** dengan ekstensi **Live Server**, atau
    - **Node.js** (untuk menjalankan `npx http-server`), atau
    - **Python 3** (untuk menjalankan `python -m http.server`).
