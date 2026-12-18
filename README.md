@@ -40,7 +40,7 @@ Karena proyek ini memuat **Three.js** melalui CDN (`importmap`) dan menggunakan 
 
 ## Cara Menjalankan
 
-### Opsi 1: VS Code Live Server (Disarankan)
+### Opsi 1: VS Code Live Server
 1. Buka folder proyek di **VS Code**.
 2. Instal ekstensi **Live Server** (oleh Ritwick Dey) jika belum ada.
 3. Klik kanan pada file `index.html`, lalu pilih **Open with Live Server** (atau klik tombol **Go Live** di pojok kanan bawah).
@@ -62,7 +62,7 @@ Lalu buka browser dan kunjungi `http://localhost:8080`.
 
 ## Kontrol Interaksi
 
-### Mode Eksplorasi (Berjalan di Art Gallery)
+### Mode Eksplorasi
 | Tombol | Fungsi |
 | :--- | :--- |
 | **`W` / `A` / `S` / `D`** atau **Tombol Panah** | Berjalan (maju, kiri, belakang, kanan) |
@@ -73,7 +73,7 @@ Lalu buka browser dan kunjungi `http://localhost:8080`.
 | **Klik Layar** | Mengunci kembali kursor mouse untuk melanjutkan eksplorasi |
 | **Tombol `II Pause`** | Membuka menu Pause (Resume, Settings, About, kembali ke Home) |
 
-### Mode Inspect Lukisan (Saat Tekan `E`)
+### Mode Inspect Lukisan
 | Tombol | Fungsi |
 | :--- | :--- |
 | **Geser Mouse (Klik Kiri + Drag)** | Memutar lukisan 360° |
