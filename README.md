@@ -21,15 +21,15 @@ Aplikasi galeri seni virtual tiga dimensi (3D) berbasis web menggunakan **Three.
 
 ## Cara Instalasi
 
-Karena proyek ini memuat **Three.js** melalui CDN (`importmap`) dan menggunakan **ES Modules** (`type="module"`), kamu tidak perlu menginstal *package* tambahan atau menjalankan `npm install`.
+Karena proyek ini memuat **Three.js** melalui CDN (`importmap`) dan menggunakan **ES Modules** (`type="module"`), tidak perlu menginstal *package* tambahan atau menjalankan `npm install`.
 
-1. **Clone repository** ini atau ekstrak file ZIP proyek ke komputer kamu:
+1. **Clone repository** ini atau ekstrak file ZIP proyek ke komputer:
    ```bash
-   git clone https://github.com/username/virtual-museum.git
+   git clone https://github.com/Jaddd814/jejak-warna-virtual-art-gallery.git
    ```
 2. **Masuk ke folder proyek**:
    ```bash
-   cd virtual-museum
+   cd museum-web
    ```
 3. Pastikan kamu memiliki salah satu dari alat berikut untuk menjalankan server lokal:
    - **Visual Studio Code** dengan ekstensi **Live Server**, atau
